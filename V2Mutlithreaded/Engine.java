@@ -1,8 +1,5 @@
 package V2Mutlithreaded;
 
-import com.sun.jdi.connect.spi.Connection;
-
-import javax.lang.model.type.ArrayType;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -12,12 +9,12 @@ public class Engine implements Runnable{
 
     private static List<Particle> particleList = new ArrayList<>();
 
-    private static final Vector LEFT_AND_RIGTH = new Vector(-1,1);
+    private static final Vector LEFT_AND_RIGHT = new Vector(-1,1);
     private static final Vector TOP_AND_BOT = new Vector(1,-1);
 
     private List<Particle> particles;
 
-    public static boolean[][] booleans;
+    private static boolean[][] booleans;
 
     public Engine(int size) {
         fieldSize = size;
@@ -100,7 +97,6 @@ public class Engine implements Runnable{
         for (Particle p : duplicatesSingleton) {
             temp = duplicates.stream().filter(particle -> particle.equals(p)).collect(Collectors.toList());
             for (Particle tempParticle : temp) {
-                System.exit(9);
                 particles.stream().filter(x -> x.equals(tempParticle)).forEach(
                         x -> {  x.getSpeed().setX(x.getSpeed().getX()*-1);
                                 x.getSpeed().setY(x.getSpeed().getY()*-1);
@@ -113,12 +109,12 @@ public class Engine implements Runnable{
         Vector speed = particle.getSpeed();
         //Mur droit ou gauche
         if ( (int) particle.getPosition().getX() >= fieldSize-1 || (int) particle.getPosition().getX() <= 0) {
-            particle.setSpeed(VectorService.crosseProduct(LEFT_AND_RIGTH, speed));
+            particle.setSpeed(VectorService.componentWiseMultiply(LEFT_AND_RIGHT, speed));
             return true;
         }
         //mur bas ou  haut
         if ( (int) particle.getPosition().getY() >= fieldSize-1 || (int) particle.getPosition().getY() <= 0) {
-            particle.setSpeed(VectorService.crosseProduct(TOP_AND_BOT, speed));
+            particle.setSpeed(VectorService.componentWiseMultiply(TOP_AND_BOT, speed));
             return  true;
         }
 
