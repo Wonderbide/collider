@@ -16,11 +16,7 @@ public class Particle {
 
     public Particle(Vector position, Vector speed) {
         if (VectorService.isPositionNotValid(position)){
-            try {
-                throw new Exception("Wrong initial position : Start at at negative position");
-            } catch (Exception e) {
-                System.out.println(e.getMessage());
-            }
+            throw new IllegalArgumentException("Wrong initial position: cannot start at negative position");
         }
         this.position = position;
         this.speed = speed;
